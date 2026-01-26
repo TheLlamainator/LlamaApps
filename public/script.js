@@ -1,5 +1,5 @@
-const owner = 'murad';
-const repo = 'MyAppsWebsite';
+const owner = 'TheLlamainator';
+const repo = 'LlamaApps';
 const appsPath = 'Apps';
 
 async function fetchApps() {
