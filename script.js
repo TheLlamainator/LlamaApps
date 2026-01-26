@@ -29,11 +29,23 @@ async function fetchApps() {
                 // Create app element
                 const appDiv = document.createElement('div');
                 appDiv.className = 'app';
+
+                // Build download link or fallback
+                let downloadHtml = '';
+                if (group.app && group.app.download_url) {
+                    downloadHtml = `<a href="${group.app.download_url}" class="download-btn" download>Download</a>`;
+                } else if (group.app && group.app.html_url) {
+                    downloadHtml = `<a href="${group.app.html_url}" target="_blank" rel="noopener" class="download-btn">View on GitHub</a>`;
+                    downloadHtml += `<p style="margin-top:8px;color:#555;font-size:0.95em">Note: This app is stored as a directory on GitHub and cannot be downloaded directly. Upload a compressed file (e.g., <code>.zip</code>) for direct downloads.</p>`;
+                } else {
+                    downloadHtml = `<p style="color:#555">Download not available.</p>`;
+                }
+
                 appDiv.innerHTML = `
                     <h2>${metadata.name || base}</h2>
                     <p><strong>Version:</strong> ${metadata.version || 'N/A'}</p>
                     <p><strong>Description:</strong> ${metadata.description || 'No description'}</p>
-                    <a href="${group.app.download_url}" class="download-btn" download>Download</a>
+                    ${downloadHtml}
                 `;
                 appsContainer.appendChild(appDiv);
             }
